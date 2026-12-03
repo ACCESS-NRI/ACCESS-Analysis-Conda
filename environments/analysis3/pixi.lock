@@ -24,8 +24,8 @@ environments:
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-esm-2026.8.13-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-utils-0.1.7-py_0.tar.bz2
       - conda: https://conda.anaconda.org/accessnri/noarch/access-med-tools-0.1.23-pypy_0.tar.bz2
-      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.2-py_0.conda
-      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.2-0.conda
+      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.3-py_0.conda
+      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.3-0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-nri-intake-1.8.1-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-py-telemetry-0.1.10-py_0.tar.bz2
       - conda: https://conda.anaconda.org/accessnri/noarch/ecgtools-access-2025.10.7-py_0.tar.bz2
@@ -1534,8 +1534,8 @@ environments:
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-esm-2026.8.13-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-utils-0.1.7-py_0.tar.bz2
       - conda: https://conda.anaconda.org/accessnri/noarch/access-med-tools-0.1.23-pypy_0.tar.bz2
-      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.2-py_0.conda
-      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.2-0.conda
+      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.3-py_0.conda
+      - conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.3-0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-nri-intake-1.8.1-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-py-telemetry-0.1.10-py_0.tar.bz2
       - conda: https://conda.anaconda.org/accessnri/noarch/ecgtools-access-2025.10.7-py_0.tar.bz2
@@ -3088,9 +3088,9 @@ packages:
   license_family: APACHE
   size: 46216
   timestamp: 1761304298179
-- conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.2-py_0.conda
-  sha256: b9528c11b5559147b19404507cd4be96f088f7078814fc92df10c263b934dc4c
-  md5: 1d75d023f97abd00095f20e64d4e94a7
+- conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-1.9.3-py_0.conda
+  sha256: 3183c7f8f26693635ae07ed80dbbf37f2cad2a3eb58ccc1695dcdb437eb127c1
+  md5: 4c6d1f8340586be506eb7a1d1c93d1ac
   depends:
   - cftime
   - dask
@@ -3106,18 +3106,18 @@ packages:
   - tqdm
   - xarray
   license: Apache-2.0
-  size: 11352534
-  timestamp: 1796001781882
-- conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.2-0.conda
+  size: 11410590
+  timestamp: 1796329701593
+- conda: https://conda.anaconda.org/accessnri/noarch/access-moppy-esmval-1.9.3-0.conda
   noarch: python
-  sha256: 916e1a5aac6cbb2271f041626cd6863a3d30366de9e2de924e566f30eeb19c61
-  md5: b48e31d6a47d1f1a31cb3e19d913cf27
+  sha256: bbf591a8bc21c6b588eecf419913d39b84f8690a84601dda2bfa8cb2aa6c6d4f
+  md5: ac9526968250d42322ebb01df60ba0bb
   depends:
-  - access-moppy 1.9.2 py_0
+  - access-moppy 1.9.3 py_0
   - esmvalcore >=2.14
   license: Apache-2.0
-  size: 9488
-  timestamp: 1796001792977
+  size: 9470
+  timestamp: 1796329708612
 - conda: https://conda.anaconda.org/accessnri/noarch/access-nri-intake-1.8.1-py_0.conda
   sha256: 785e0152f96380f72c6beea50c96c25c87de8f7776c05a3012457c95b4ce3437
   md5: 8dab8d5b2aca8c12cdc361a275e48e3d
