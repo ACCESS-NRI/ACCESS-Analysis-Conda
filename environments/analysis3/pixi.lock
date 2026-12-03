@@ -1192,7 +1192,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydot-4.0.1-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyextremes-2.5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyface-8.0.0-pyhd8ed1ab_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.1.2-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyflakes-3.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygam-0.12.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygeoif-1.6.0-pyhd8ed1ab_0.conda
@@ -1499,13 +1499,14 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/47/6a/62e288da7bcda82b935ff0c6cfe542970f04e29c756b0e147251b2fb251f/wget-3.2.zip
       - pypi: https://files.pythonhosted.org/packages/4b/aa/b73950d210c4ed3ef97ba282513c5d39502b2dd34de8ec5b9abd8564ddf2/lavavu_osmesa-1.9.10-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5a/c5/39fb0bf9fa2ce5a6c448b4483105178d46482bfdabf0c8fae5d65213d683/cmip7_repack-1.1.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/5e/39/a3a43c2ed73d106e50bfcae0ee8c4dbe1e3a2fee63aed270db3ac4238f06/esgvoc-5.0.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6a/5b/b035e2d71e8be8959196e90e4db7cc3896e39cadc3a083ad37a959c88988/py360convert-1.0.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/79/72/97a9728c711c7c1b06e107d3f0623880fb4ef90e147ed13c551a1730e7cc/rapidfuzz-3.14.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/7c/11/689a8bf73a8f5d40960132ec97f70ed453f4dab55f1a416a4ac4c880909c/cc_plugin_wcrp-2.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/97/ac/32afd602d3fd8cd001d910747c7953c37c82cb564aeddcf40f027c057a60/nci_ipynb-2023.11.0.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/98/54/f56f5db9559472f4da142c1acf3f8867d1cf5480a514493773919fd45535/esgvoc-7.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/9a/54/28ae2a2a6f1437c82568a39f86f3c998ec528676f5a39b09dabbc8bd3e8c/xrexpr-0.4.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/a0/91/ccdcd82906035963041e11f83e4a11db0db61501306e918f30364d7413ca/cc_plugin_wcrp-2.3.5-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ab/10/e00675cf5594f8e338033b371b88da9fa8106154525cd3847761f57c26e8/esgprep-3.3.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/b0/4d/f08dccd0591aa860f3db0baa6d2f5b177cf02fe2ea30fb43f7fb0bfe4e52/access_model_mkfigs-0.2.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b8/c1/ad51336a39919be7b288498aed098029b948c2f4a38192b339b7d2cbcf8b/lavavu-1.9.10-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/bf/ab/259b09a1ed4653378103f5a0edd9ad3eb3a8af995b11d9d52528807ae6e9/accessvis-1.1.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c0/76/a14c46a124ec1cb731087d05e85dfdd09835a297473e6de52a049dbb8f2c/python_levenshtein-0.27.4-py3-none-any.whl
@@ -2702,7 +2703,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydot-4.0.1-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyextremes-2.5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyface-8.0.0-pyhd8ed1ab_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.1.2-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyflakes-3.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygam-0.12.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygeoif-1.6.0-pyhd8ed1ab_0.conda
@@ -3009,13 +3010,14 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/47/6a/62e288da7bcda82b935ff0c6cfe542970f04e29c756b0e147251b2fb251f/wget-3.2.zip
       - pypi: https://files.pythonhosted.org/packages/4b/aa/b73950d210c4ed3ef97ba282513c5d39502b2dd34de8ec5b9abd8564ddf2/lavavu_osmesa-1.9.10-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/5a/c5/39fb0bf9fa2ce5a6c448b4483105178d46482bfdabf0c8fae5d65213d683/cmip7_repack-1.1.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/5e/39/a3a43c2ed73d106e50bfcae0ee8c4dbe1e3a2fee63aed270db3ac4238f06/esgvoc-5.0.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6a/5b/b035e2d71e8be8959196e90e4db7cc3896e39cadc3a083ad37a959c88988/py360convert-1.0.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/79/72/97a9728c711c7c1b06e107d3f0623880fb4ef90e147ed13c551a1730e7cc/rapidfuzz-3.14.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/7c/11/689a8bf73a8f5d40960132ec97f70ed453f4dab55f1a416a4ac4c880909c/cc_plugin_wcrp-2.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/97/ac/32afd602d3fd8cd001d910747c7953c37c82cb564aeddcf40f027c057a60/nci_ipynb-2023.11.0.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/98/54/f56f5db9559472f4da142c1acf3f8867d1cf5480a514493773919fd45535/esgvoc-7.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/9a/54/28ae2a2a6f1437c82568a39f86f3c998ec528676f5a39b09dabbc8bd3e8c/xrexpr-0.4.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/a0/91/ccdcd82906035963041e11f83e4a11db0db61501306e918f30364d7413ca/cc_plugin_wcrp-2.3.5-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ab/10/e00675cf5594f8e338033b371b88da9fa8106154525cd3847761f57c26e8/esgprep-3.3.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/b0/4d/f08dccd0591aa860f3db0baa6d2f5b177cf02fe2ea30fb43f7fb0bfe4e52/access_model_mkfigs-0.2.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b8/c1/ad51336a39919be7b288498aed098029b948c2f4a38192b339b7d2cbcf8b/lavavu-1.9.10-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/bf/ab/259b09a1ed4653378103f5a0edd9ad3eb3a8af995b11d9d52528807ae6e9/accessvis-1.1.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c0/76/a14c46a124ec1cb731087d05e85dfdd09835a297473e6de52a049dbb8f2c/python_levenshtein-0.27.4-py3-none-any.whl
@@ -22842,20 +22844,23 @@ packages:
   run_exports: {}
   size: 739686
   timestamp: 1734362561838
-- conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.1.2-pyhd8ed1ab_0.conda
-  sha256: b532b057ee8e6fce86be24c87773f5fa492bd400a2a6eed2192411ce5354df79
-  md5: 4b5c156dd94a447376b299fc406a80ce
+- conda: https://conda.anaconda.org/conda-forge/noarch/pyfive-1.3.1-pyh5ded981_0.conda
+  sha256: b8c6f459e83f4689c9beaee2df056a4a107ae63b81e40b466be4db353736fe20
+  md5: d6bd6b1575ce902bfdeb415236cfb8e7
   depends:
+  - python >=3.11
+  - fsspec
   - numpy >=2
-  - python >=3.10
+  - numcodecs >=0.16.5
   - typing_extensions
+  - python
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/pyfive?source=hash-mapping
   run_exports: {}
-  size: 11112566
-  timestamp: 1777646163427
+  size: 75644027
+  timestamp: 1793632547667
 - conda: https://conda.anaconda.org/conda-forge/noarch/pyflakes-3.4.0-pyhd8ed1ab_0.conda
   sha256: 4b6fb3f7697b4e591c06149671699777c71ca215e9ec16d5bd0767425e630d65
   md5: dba204e749e06890aeb3756ef2b1bf35
@@ -27497,23 +27502,6 @@ packages:
   - sphinx ; extra == 'doc'
   - sphinx-rtd-theme ; extra == 'doc'
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/5e/39/a3a43c2ed73d106e50bfcae0ee8c4dbe1e3a2fee63aed270db3ac4238f06/esgvoc-5.0.1-py3-none-any.whl
-  name: esgvoc
-  version: 5.0.1
-  sha256: 96b897c069a2ca3fee6526acefec948dcda5c733dbb06a64722ba0aa456184a3
-  requires_dist:
-  - idna>=3.10
-  - jinja2>=3.1.6
-  - platformdirs>=4.3.6
-  - pydantic>=2.9.2
-  - pyld>=3.0.0
-  - pyyaml>=6.0.2
-  - requests>=2.32.3
-  - sqlalchemy>=2.0.36
-  - sqlmodel>=0.0.22
-  - toml>=0.10.2
-  - typer>=0.15.0
-  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/6a/5b/b035e2d71e8be8959196e90e4db7cc3896e39cadc3a083ad37a959c88988/py360convert-1.0.4-py3-none-any.whl
   name: py360convert
   version: 1.0.4
@@ -27532,6 +27520,23 @@ packages:
   requires_dist:
   - numpy ; extra == 'all'
   requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/7c/11/689a8bf73a8f5d40960132ec97f70ed453f4dab55f1a416a4ac4c880909c/cc_plugin_wcrp-2.4.0-py3-none-any.whl
+  name: cc-plugin-wcrp
+  version: 2.4.0
+  sha256: d46270a28c1d8ac64fe3d690e6282b99946a06779e9dc484f523d92b1b56bd31
+  requires_dist:
+  - compliance-checker==6.1.0
+  - packaging
+  - netcdf4
+  - cftime
+  - toml
+  - esgvoc>=7.1.0
+  - pooch
+  - pyfive>=1.3.0
+  - pydantic>=2.12.5
+  - pytest>=7 ; extra == 'test'
+  - pytest-cov>=4 ; extra == 'test'
+  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/97/ac/32afd602d3fd8cd001d910747c7953c37c82cb564aeddcf40f027c057a60/nci_ipynb-2023.11.0.3-py3-none-any.whl
   name: nci-ipynb
   version: 2023.11.0.3
@@ -27539,6 +27544,23 @@ packages:
   requires_dist:
   - ipykernel
   requires_python: '>=3.4'
+- pypi: https://files.pythonhosted.org/packages/98/54/f56f5db9559472f4da142c1acf3f8867d1cf5480a514493773919fd45535/esgvoc-7.3.0-py3-none-any.whl
+  name: esgvoc
+  version: 7.3.0
+  sha256: d707e6249970ba6a13c77c0bda35389d58838702a30f9450c4265ff1ad97a579
+  requires_dist:
+  - idna>=3.10
+  - jinja2>=3.1.6
+  - platformdirs>=4.3.6
+  - pydantic>=2.9.2
+  - pyld>=3.0.0
+  - pyyaml>=6.0.2
+  - requests>=2.32.3
+  - sqlalchemy>=2.0.36
+  - sqlmodel>=0.0.22
+  - toml>=0.10.2
+  - typer>=0.15.0
+  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/9a/54/28ae2a2a6f1437c82568a39f86f3c998ec528676f5a39b09dabbc8bd3e8c/xrexpr-0.4.0-py3-none-any.whl
   name: xrexpr
   version: 0.4.0
@@ -27566,20 +27588,6 @@ packages:
   - ipykernel ; extra == 'docs'
   - dask ; extra == 'docs'
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/a0/91/ccdcd82906035963041e11f83e4a11db0db61501306e918f30364d7413ca/cc_plugin_wcrp-2.3.5-py3-none-any.whl
-  name: cc-plugin-wcrp
-  version: 2.3.5
-  sha256: 76a2d100d2d7a0636922d30786241e4f86503b198dac07dd646efdcfbcc09a3b
-  requires_dist:
-  - compliance-checker>=5.1.2
-  - netcdf4
-  - cftime
-  - toml
-  - esgvoc
-  - pooch
-  - pyfive>=1.1.1
-  - pydantic>=2.12.5
-  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/ab/10/e00675cf5594f8e338033b371b88da9fa8106154525cd3847761f57c26e8/esgprep-3.3.3-py3-none-any.whl
   name: esgprep
   version: 3.3.3
@@ -27594,6 +27602,25 @@ packages:
   - python-levenshtein>=0.27.1
   - requests>=2.32.3
   - treelib>=1.7.1
+  requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/b0/4d/f08dccd0591aa860f3db0baa6d2f5b177cf02fe2ea30fb43f7fb0bfe4e52/access_model_mkfigs-0.2.0-py3-none-any.whl
+  name: access-model-mkfigs
+  version: 0.2.0
+  sha256: df5e49e8a525e0af4932866bd48274135ea939c138b8e5a2c4dafaf84da1142a
+  requires_dist:
+  - pyyaml
+  - requests
+  - matplotlib
+  - papermill
+  - nbconvert
+  - nci-ipynb
+  - coverage ; extra == 'dev'
+  - pytest ; extra == 'dev'
+  - jinja2 ; extra == 'dev'
+  - markdown ; extra == 'dev'
+  - responses ; extra == 'dev'
+  - ruff ; extra == 'dev'
+  - pre-commit ; extra == 'dev'
   requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/b8/c1/ad51336a39919be7b288498aed098029b948c2f4a38192b339b7d2cbcf8b/lavavu-1.9.10-cp312-cp312-manylinux_2_28_x86_64.whl
   name: lavavu
