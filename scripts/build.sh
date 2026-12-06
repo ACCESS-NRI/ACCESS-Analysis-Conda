@@ -55,9 +55,18 @@ function inner() {
         rm -rf "${CONDA_SCRIPT_PATH}"/"${FULLENV}".d/{bin,overrides}
     fi
     
+    # pip resolves the environment symlink into the temporary SquashFS tree.
+    # Repair all affected entry points before deciding whether an update is empty.
+    # Match previous build paths too, since unchanged packages retain old scripts.
+    if [[ -x "${CONDA_INSTALLATION_PATH}/envs/${FULLENV}/bin/python" ]]; then
+        "${CONDA_INSTALLATION_PATH}/envs/${FULLENV}/bin/python" \
+            "${SCRIPT_DIR}/fix_python_shebangs.py" "${CONDA_INSTALLATION_PATH}/envs/${FULLENV}" \
+            --changed-file "deployed.${CONDA_ENVIRONMENT}.shebangs-changed"
+    fi
+
     ${MAMBA} env export -p "${CONDA_INSTALLATION_PATH}/envs/${FULLENV}" > deployed."${CONDA_ENVIRONMENT}".yml
 
-    if [[ "${1}" == "--update" ]] && diff -q deployed."${CONDA_ENVIRONMENT}".yml deployed."${CONDA_ENVIRONMENT}".old.yml; then
+    if [[ "${1}" == "--update" && ! -e "deployed.${CONDA_ENVIRONMENT}.shebangs-changed" ]] && diff -q deployed."${CONDA_ENVIRONMENT}".yml deployed."${CONDA_ENVIRONMENT}".old.yml; then
         echo "No changes detected in the environment, discarding update"
         exit 0
     fi
@@ -157,6 +166,10 @@ if [[ "$#" -gt 1 ]]; then
     fi
 fi
 
+# A repair marker applies only to this build, just like the exported package lists.
+rm -f "deployed.${CONDA_ENVIRONMENT}.shebangs-changed" \
+    "${BUILD_STAGE_DIR}/deployed.${CONDA_ENVIRONMENT}.shebangs-changed"
+
 if [[ -d "${CONDA_INSTALLATION_PATH}" ]]; then
     mkdir -p "${CONDA_OUTER_BASE}"
     echo "Copying base conda installation to ${CONDA_TEMP_PATH}"
@@ -223,7 +236,7 @@ if [[ -e "${CONTAINER_PATH}" ]]; then
     cp "${CONTAINER_PATH}" "${CONDA_OUTER_BASE}"/"${APPS_SUBDIR}"/"${CONDA_INSTALL_BASENAME}"/etc/"${CONTAINER_PATH##*/}"
 fi
 
-if [[ "${DO_UPDATE}" == "--update" ]] && diff -q deployed."${CONDA_ENVIRONMENT}".yml deployed."${CONDA_ENVIRONMENT}".old.yml; then
+if [[ "${DO_UPDATE}" == "--update" && ! -e "deployed.${CONDA_ENVIRONMENT}.shebangs-changed" ]] && diff -q deployed."${CONDA_ENVIRONMENT}".yml deployed."${CONDA_ENVIRONMENT}".old.yml; then
     echo "No changes detected in the environment, discarding update"
     cp deployed."${CONDA_ENVIRONMENT}".yml deployed."${CONDA_ENVIRONMENT}".old.yml "${BUILD_STAGE_DIR}"/
     exit 0
@@ -273,5 +286,8 @@ tar --acls --exclude=*.sqsh -cf "${BUILD_STAGE_DIR}"/conda_base."${CONDA_ENVIRON
 popd
 
 cp deployed."${CONDA_ENVIRONMENT}".yml "${BUILD_STAGE_DIR}"/
+if [[ -e "deployed.${CONDA_ENVIRONMENT}.shebangs-changed" ]]; then
+    cp "deployed.${CONDA_ENVIRONMENT}.shebangs-changed" "${BUILD_STAGE_DIR}/"
+fi
 ### || true so the script doesn't report failed if its doing a fresh install.
 [[ "${DO_UPDATE}" == "--update" ]] && cp deployed."${CONDA_ENVIRONMENT}".old.yml "${BUILD_STAGE_DIR}"/ || true

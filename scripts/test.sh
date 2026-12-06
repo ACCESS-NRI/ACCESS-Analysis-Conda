@@ -52,7 +52,7 @@ if [[ "${1}" == '--inner' ]]; then
 fi
 
 ### Do not package conda_base.tar or the updated env if there was no change
-if diff -q "${BUILD_STAGE_DIR}"/deployed."${CONDA_ENVIRONMENT}".yml "${BUILD_STAGE_DIR}"/deployed."${CONDA_ENVIRONMENT}".old.yml; then
+if [[ ! -e "${BUILD_STAGE_DIR}/deployed.${CONDA_ENVIRONMENT}.shebangs-changed" ]] && diff -q "${BUILD_STAGE_DIR}"/deployed."${CONDA_ENVIRONMENT}".yml "${BUILD_STAGE_DIR}"/deployed."${CONDA_ENVIRONMENT}".old.yml; then
     echo "No changes detected in the environment, not performing tests"
     exit
 fi
