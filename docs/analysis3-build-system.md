@@ -580,10 +580,24 @@ The two Micromamba operations are at
 [`build.sh` lines 42-55](../scripts/build.sh#L42-L55). After either branch, the
 new installed state is exported to `deployed.analysis3.yml`.
 
-If the old and new exports are byte-identical, the inner build returns early
+Before comparing exports, the build repairs Python entry points whose
+interpreter still points into a temporary `squashfs-root` directory. This covers
+pip-installed commands from both the current build and earlier build jobs.
+Interpreter versions, flags, script bodies, and executable permissions are
+preserved; binaries and symlinks are left untouched. Pip's shell wrappers for
+long interpreter paths are also repaired.
+
+If the old and new exports are byte-identical and no launchers were repaired,
+the inner build returns early
 ([`build.sh` lines 58-63](../scripts/build.sh#L58-L63)). The outer build checks
 the same files later and stages both exports before exiting without creating a
 new image.
+
+When launchers are repaired, `deployed.<environment>.shebangs-changed` records
+the affected files and is staged alongside the exports. The outer build, test,
+and deployment scripts check this marker so a repair is not discarded as an
+empty package update. The next build clears stale markers, and successful
+deployment removes the staged marker.
 
 **Observed:** Pixi has already solved the desired package set, but Micromamba
 still interprets the generated Conda environment file. Most entries are pinned
@@ -684,12 +698,9 @@ It temporarily disables unset-variable checking because activation scripts may
 reference variables not defined under `set -u`
 ([`build_inner.sh` lines 3-6](../environments/analysis3/build_inner.sh#L3-L6)).
 
-#### Rewrite the ESMValTool shebang
-
-The first line of the `esmvaltool` executable is rewritten to the production
-Micromamba-visible prefix
-([line 9](../environments/analysis3/build_inner.sh#L9)). This is an explicit
-prefix fix after installation.
+The generic build has already repaired temporary interpreter paths using
+[`fix_python_shebangs.py`](../scripts/fix_python_shebangs.py), so the hook no
+longer needs package-specific fixes for `esmvaltool` or `esgvoc`.
 
 #### Build JupyterLab assets
 

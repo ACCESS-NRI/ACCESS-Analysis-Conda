@@ -2,6 +2,13 @@
 
 ## Changes in 26.12
 
+The build repairs Python command launchers that still point into a temporary
+build directory, including `mkfigs-*`, `LavaVu`, `esgdrs`, and `esgmapfile`
+([#527](https://github.com/ACCESS-NRI/ACCESS-Analysis-Conda/issues/527)).
+Repairs also run when updating an existing image without package changes, and
+the repaired image is staged for testing and deployment. Existing installations
+need to be rebuilt and deployed to receive the fix.
+
 Sectionate requires **0.3.5 or later**, fixing incorrect transports across
 the MOM tripolar grid fold, including Arctic latitude sections
 ([#525](https://github.com/ACCESS-NRI/ACCESS-Analysis-Conda/issues/525)).
