@@ -41,6 +41,10 @@ with the locked FFmpeg constraint `__cuda >=12.4` when GPU packages are present.
 The normal PBS build requests **150 GB of jobfs**: the first CUDA-corrected
 build completed Conda and pip installation but exceeded its old 50 GB limit
 during JupyterLab asset generation, using 56.94 GB at termination.
+The next attempt spent the entire 120-minute SSH window queued in PBS and
+never started. CI now allows 350 minutes for queueing and execution, and the
+PBS execution request is two hours. Cancel any PBS job left behind by an SSH
+timeout before retrying.
 Check and regenerate the export with:
 
 ```bash

@@ -389,7 +389,7 @@ queue       copyq
 project     iq82
 ncpus       1
 memory      40 GB
-walltime    10 hours
+walltime    2 hours
 jobfs       150 GB
 storage     gdata/xp65 + scratch/iq82 + gdata/tm70
 umask       037
@@ -397,6 +397,13 @@ umask       037
 
 `qsub -Wblock=true` makes the SSH command wait for PBS completion, so the
 GitHub job result tracks the build script's exit status.
+
+The SSH step allows 350 minutes for queueing and execution, within a
+360-minute GitHub job limit. The previous 120-minute SSH limit expired while
+the build was still queued. PBS reserves two hours of execution time, matching
+the maximum build duration previously allowed by CI; the extra SSH time allows
+for queueing. A GitHub SSH timeout can leave the PBS job queued or running, so
+check and cancel that job as its owner before retrying to avoid duplicate builds.
 
 The Python 3.13 environment exceeded the former 50 GB jobfs limit during
 JupyterLab asset generation (56.94 GB at termination). The 150 GB allocation
