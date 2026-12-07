@@ -1,7 +1,6 @@
 """Exercise the Python 3.13 native stack together, with optional GPU execution."""
 import argparse
 import json
-import pickle
 import sys
 
 parser = argparse.ArgumentParser()
@@ -17,7 +16,6 @@ else:
     import tensorflow as tf
     import torch
 import numpy as np
-import pys2index
 
 torch.set_num_threads(2)
 tf.config.threading.set_intra_op_parallelism_threads(2)
@@ -31,23 +29,12 @@ assert torch.tensor([1., 2.], requires_grad=True).square().sum().item() == 5
 tf_result = tf.function(lambda x: tf.matmul(x, x, transpose_b=True))(tf.constant(values))
 np.testing.assert_allclose(tf_result.numpy(), values @ values.T)
 
-points = np.array([[0., 0.], [10., 20.], [-40., 170.]])
-index = pys2index.S2PointIndex(points)
-distance, position = index.query(points)
-# The index stores S2 cell centres; use the upstream tests' tolerance in degrees.
-np.testing.assert_allclose(distance, 0, atol=1e-6)
-np.testing.assert_array_equal(points[position], points)
-assert index.get_cell_ids().dtype == np.uint64
-restored = pickle.loads(pickle.dumps(index))
-np.testing.assert_array_equal(restored.get_cell_ids(), index.get_cell_ids())
-
 report = {
     "python": sys.version.split()[0],
     "numpy": np.__version__,
     "pytorch": torch.__version__,
     "pytorch_cuda_build": torch.version.cuda,
     "tensorflow": tf.__version__,
-    "pys2index": getattr(pys2index, "__version__", "0.1.5"),
     "import_order": args.import_order,
     "cuda_available": torch.cuda.is_available(),
     "cuda_arch_flags": torch._C._cuda_getArchFlags(),

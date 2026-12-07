@@ -21,7 +21,6 @@ environments:
     - https://pypi.org/simple
     packages:
       linux-64-cuda-12-4:
-      - conda: https://conda.anaconda.org/accessnri/linux-64/pys2index-0.1.5-py313hf03539f_8.conda
       - conda: https://conda.anaconda.org/accessnri/linux-64/shumlib-2026.07.2-h3218e01_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-esm-2026.8.13-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-utils-0.1.7-py_0.tar.bz2
@@ -622,7 +621,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/rpds-py-2026.9.1-py313ha296275_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.15-py313hd42f317_6.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruff-0.17.6-hf19af3b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/s2geometry-0.14.0-h168662a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.5-h7e3ee7f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/safetensors-0.8.0-py313ha296275_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scikit-image-0.26.0-np2py313h9b40293_1.conda
@@ -1569,7 +1567,6 @@ environments:
     - https://pypi.org/simple
     packages:
       linux-64-cuda-12-4:
-      - conda: https://conda.anaconda.org/accessnri/linux-64/pys2index-0.1.5-py313hf03539f_8.conda
       - conda: https://conda.anaconda.org/accessnri/linux-64/shumlib-2026.07.2-h3218e01_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-esm-2026.8.13-py_0.conda
       - conda: https://conda.anaconda.org/accessnri/noarch/access-intake-utils-0.1.7-py_0.tar.bz2
@@ -2170,7 +2167,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/rpds-py-2026.9.1-py313ha296275_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.15-py313hd42f317_6.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruff-0.17.6-hf19af3b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/s2geometry-0.14.0-h168662a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.5-h7e3ee7f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/safetensors-0.8.0-py313ha296275_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scikit-image-0.26.0-np2py313h9b40293_1.conda
@@ -3106,25 +3102,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/f4/87/2cbe033663e8849e801d64255262f82366ec4784bc7a31edb186dc4255ae/skillmetrics-1.2.5-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/fd/bc/ed702550ed70d6677bcf868a5761310312a8b28a1a27c7840fce948c6777/esgprep-3.4.1-py3-none-any.whl
 packages:
-- conda: https://conda.anaconda.org/accessnri/linux-64/pys2index-0.1.5-py313hf03539f_8.conda
-  subdir: linux-64
-  sha256: e8e99583c72ac7d078ad4399701bb636bf4f719599a8c6871795736b287aba5a
-  md5: 6cbff47834e1d37198009b3227530c5c
-  depends:
-  - __glibc >=2.28,<3.0.a0
-  - libabseil * cxx17*
-  - libabseil >=20260107.1,<20260108.0a0
-  - libgcc >=16
-  - libstdcxx >=16
-  - numpy >=1.25,<3
-  - python >=3.13,<3.14.0a0
-  - python_abi 3.13.* *_cp313
-  - s2geometry >=0.14.0,<0.15.0a0
-  channel: https://conda.anaconda.org/accessnri
-  license: BSD-3-Clause
-  license_family: BSD
-  size: 102507
-  timestamp: 1796598223174
 - conda: https://conda.anaconda.org/accessnri/linux-64/shumlib-2026.07.2-h3218e01_0.conda
   sha256: fe1f1e5ff266a79ff2392062804d03b5de9ec6f8785684432c41fcbecf9e43bd
   md5: 108a8345d73cb6d02173782fe3bb0451
@@ -13925,25 +13902,6 @@ packages:
   run_exports: {}
   size: 8932450
   timestamp: 1795120717477
-- conda: https://conda.anaconda.org/conda-forge/linux-64/s2geometry-0.14.0-h168662a_1.conda
-  sha256: b7d9cd6cdd2688f7124dba2db18c04ee6a27757830a992669cc55a1f759520cf
-  md5: 2588f6247511b8d40c0aae5702c963be
-  depends:
-  - libabseil
-  - __glibc >=2.17,<3.0.a0
-  - libstdcxx >=14
-  - libgcc >=14
-  - openssl >=3.5.7,<4.0a0
-  - libabseil >=20260107.1,<20260108.0a0
-  - libabseil * cxx17*
-  license: Apache-2.0
-  license_family: APACHE
-  purls: []
-  run_exports:
-    weak:
-    - s2geometry >=0.14.0,<0.15.0a0
-  size: 1190362
-  timestamp: 1781822139574
 - conda: https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.5-h7e3ee7f_1.conda
   sha256: 7369ac21f3561e2203f5b1600ef0671270057380783ca4b9e15f679ba25db575
   md5: fa1c00d999e83ec20173c9775f71a1f1

@@ -6,56 +6,36 @@ Prepared on 7 December 2026 against the 26.12 environment at
 **26.12** as the stable alias when deployed. No production deployment has
 been performed as part of this preparation.
 
-## Publication blocker
+## Temporary pys2index removal
 
-The complete environment was solved and installed using a locally rebuilt
-`pys2index` 0.1.5. Its old S2/Abseil dependencies prevented the Python 3.13
-TensorFlow and geospatial stack from solving together. The recipe here
-builds against **s2geometry 0.14.0** and **libabseil 20260107.1** and replaces
-the removed C++ `uint64` alias with `std::uint64_t`.
+`pys2index` is omitted from 27.01 to avoid a custom package build. Its
+now-unused `s2geometry` dependency is also removed. Every remaining package
+version, build, dependency and checksum is unchanged from the tested
+Python 3.13 candidate. The manifest, lock and export contain no unpublished
+package URL, and no package publication is needed for this release.
 
-The draft manifest selects the `accessnri` channel for this package. The
-lock preserves the tested artifact's metadata and checksum, with its local
-URL replaced by the intended publication URL:
-
-```text
-https://conda.anaconda.org/accessnri/linux-64/pys2index-0.1.5-py313hf03539f_8.conda
-SHA-256: e8e99583c72ac7d078ad4399701bb636bf4f719599a8c6871795736b287aba5a
-```
-
-**That URL returned HTTP 404 on 7 December 2026.** Publication is still
-required: a passing `pixi lock --check` verifies manifest consistency, not
-artifact availability. Do not merge or start the normal Gadi build until
-this dependency is available. The PR build workflow also runs for drafts;
-draft status alone does not prevent it from attempting the build.
-
-Publish the exact tested artifact through the approved package release
-process, or rebuild using the included recipe:
-
-```bash
-conda-build migrations/python313/pys2index-recipe --no-anaconda-upload \
-  -c conda-forge \
-  -e migrations/python313/pys2index-recipe/conda_build_config.yaml \
-  --output-folder /tmp/analysis3-pys2index-channel
-```
-
-The recipe includes the upstream source checksum, patches, Linux build
-variants, and six upstream tests. A rebuild can have a different checksum
-or build string. If the published artifact differs, update the dependency
-pin and regenerate the lock and export before repeating runtime validation.
-The package binary is not committed to this repository.
+ESMValTool 2.15 uses `pys2index` in the
+[AERONET formatter](https://github.com/ESMValGroup/ESMValTool/blob/v2.15.0/esmvaltool/cmorizers/data/formatters/datasets/aeronet.py#L391-L402)
+and the shared
+[NOAA GML surface-flask formatter](https://github.com/ESMValGroup/ESMValTool/blob/v2.15.0/esmvaltool/cmorizers/data/formatters/datasets/noaa_gml_surface_flask.py#L299-L315)
+for CO₂, CH₄ and N₂O. Both obtain S2 cell IDs from station coordinates and
+sort stations by those IDs when assembling output cubes. Removing the
+package disables these raw-observation conversion workflows even though
+it is not a declared dependency in the Conda lock. Use
+`conda/analysis3-26.12` for these conversions. Diagnostics that consume
+already-converted data do not need to run these formatters.
 
 ## Environment and validation
 
 See the [release notes](../../environments/analysis3/README.md) for the
-changes from 26.12. The full lock contains **1,513 Conda package records**
-and **23 PyPI records**. The generated environment exports 1,512 pinned
+changes from 26.12. The full lock contains **1,511 Conda package records**
+and **23 PyPI records**. The generated environment exports 1,510 pinned
 Conda packages, the exporter's `pip` entry and 23 PyPI packages, omitting
 `_x86_64-microarch-level` as in the existing build process.
 
 The candidate was solved using Pixi **0.86.0**, targeting Linux x86-64 and
 glibc 2.28. The monthly preparation workflow uses the same Pixi version.
-After package publication, check and regenerate the export with:
+Check and regenerate the export with:
 
 ```bash
 CONDA_OVERRIDE_CUDA=12.9 pixi run --as-is \
@@ -63,21 +43,20 @@ CONDA_OVERRIDE_CUDA=12.9 pixi run --as-is \
 python3 environments/analysis3/check_broken_packages.py
 ```
 
-The checks below used the complete installed candidate and the exact local
-package artifact identified above. Moving its URL to the publication target
-does not change the selected package versions, builds or checksums.
+The original complete candidate was installed locally and on Gadi. Before
+this removal, 41 scientific/upstream tests passed locally and on Gadi;
+PyTorch/TensorFlow interoperability, V100 PyTorch/autograd and CuPy, and
+NCI MPI/UCX checks also passed. These are earlier candidate results, not a
+fresh Gadi validation of the environment with the two packages removed.
 
-| Check | Result |
-| --- | --- |
-| pys2index package build | Six upstream tests passed |
-| Full Conda and PyPI solve/install | Passed locally and in an isolated Gadi installation |
-| Manifest/lock and normalized export | Passed |
-| Broken-channel packages | Only the explicitly requested `pygamma_n` |
-| Scientific and upstream pys2index tests | 41 passed locally and on Gadi |
-| PyTorch, TensorFlow and pys2index in both import orders | Passed locally and on a Gadi V100 |
-| V100 PyTorch matrix multiplication/autograd and CuPy | Passed |
-| NCI OpenMPI 5.0.8 / UCX 1.18.1 replacements | 41 tests, two-rank MPI and native parallel NetCDF passed |
-| `pip check` | Failed; see below |
+The current manifest/lock and normalized export checks pass, and only the
+explicitly requested `pygamma_n` comes from the broken channel. Local
+runtime checks passed with both removed packages' files temporarily absent
+from the activated isolated candidate: **34 scientific tests** and both
+PyTorch/TensorFlow import orders. The documented CMORizer failures were
+confirmed. Zarr asynchronous I/O stalled inside the test sandbox; all 34
+tests passed outside it in 2.66 seconds. Results and the exact validation
+scope are recorded in [validation/status.json](validation/status.json).
 
 The NCI test reproduced the existing build's library replacements in PBS
 job-local storage, including GNU Fortran MPI. It asserted that the loaded
@@ -90,8 +69,7 @@ jobs. Full execution logs are retained with the local migration evidence;
 the portable test sources are included here. In an activated candidate:
 
 ```bash
-python -m pytest -q migrations/python313/test_scientific_stack.py \
-  migrations/python313/test_s2pointindex.py
+python -m pytest -q migrations/python313/test_scientific_stack.py
 python migrations/python313/compatibility_smoke.py --import-order torch-first
 python migrations/python313/compatibility_smoke.py --import-order tensorflow-first
 ```
@@ -115,7 +93,6 @@ the NetCDF round-trip test passes.
 
 Before merging:
 
-- Publish and verify the rebuilt `pys2index` artifact and its checksum.
 - Run the normal staged Gadi container build for **27.01**. The earlier
   isolated Gadi install was not this production container build.
 - Verify launchers, Jupyter and representative ACCESS analysis workflows.

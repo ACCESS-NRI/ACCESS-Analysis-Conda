@@ -297,10 +297,8 @@ lime = "*"
 mapgenerator = ">=1.0.5"
 natsort = "*"
 openpyxl = "*"
-# Publication of this rebuilt package is a prerequisite for the 27.01 build.
-# Recipe and validation: ../../migrations/python313/README.md
-pys2index = { version = "==0.1.5", build = "py313hf03539f_8", channel = "accessnri" }
-# Keep TensorFlow, pys2index and the full native geospatial stack compatible.
+# pys2index is omitted for 27.01; see README.md for affected ESMValTool CMORizers.
+# Keep TensorFlow and the full native geospatial stack compatible.
 libabseil = "20260107.*"
 python-cdo = "*"
 seawater = "*"

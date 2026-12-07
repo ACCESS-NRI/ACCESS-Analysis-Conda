@@ -15,7 +15,7 @@ def test_python_version():
     "networkx", "zarr", "distributed", "iris", "cartopy", "rasterio",
     "fiona", "cv2", "vtk", "pyarrow", "numba", "netCDF4", "h5py",
     "esmpy", "esmvalcore", "esmvaltool", "pcmdi_metrics",
-    "parcels", "intake", "intake_esm", "pys2index", "xarray",
+    "parcels", "intake", "intake_esm", "xarray",
 ])
 def test_import(name):
     importlib.import_module(name)

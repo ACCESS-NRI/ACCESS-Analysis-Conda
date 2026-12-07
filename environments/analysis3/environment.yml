@@ -8,7 +8,6 @@ channels:
 - conda-forge/label/broken
 - nodefaults
 dependencies:
-- pys2index ==0.1.5 py313hf03539f_8
 - shumlib ==2026.7.2 h3218e01_0
 - access-intake-esm ==2026.8.13 py_0
 - access-intake-utils ==0.1.7 py_0
@@ -609,7 +608,6 @@ dependencies:
 - rpds-py ==2026.9.1 py313ha296275_1
 - ruamel.yaml.clib ==0.2.15 py313hd42f317_6
 - ruff ==0.17.6 hf19af3b_0
-- s2geometry ==0.14.0 h168662a_1
 - s2n ==1.7.5 h7e3ee7f_1
 - safetensors ==0.8.0 py313ha296275_3
 - scikit-image ==0.26.0 np2py313h9b40293_1

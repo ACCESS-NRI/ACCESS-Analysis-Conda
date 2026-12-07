@@ -35,11 +35,17 @@ and **PyArrow 24**. OpenCV GUI functions require a different build.
 The GCC compiler package moves from 15.2 to 14.4 and Eigen from 5.0.1 to
 3.4.0 as part of the compatible dependency solution.
 
-**This is a draft release.** It requires publication of the rebuilt
-`pys2index` package pinned in the lock; its ACCESS-NRI URL is a pending
-publication target. A fresh install cannot succeed until that package is
-available. The recipe, targeted runtime tests, known metadata conflicts and
-remaining release checks are in the
+**`pys2index` is temporarily omitted from 27.01.** ESMValTool's AERONET and
+NOAA GML surface-flask CO₂, CH₄ and N₂O CMORizers require it to order stations
+using S2 cell IDs. Converting those raw observations is therefore unavailable
+in 27.01; use `conda/analysis3-26.12` for those conversions. Diagnostics that
+consume already-converted data do not require this CMORization step. The
+now-unused `s2geometry` dependency is also removed. No custom package
+publication is required for this candidate.
+
+**This is a draft release pending staged build and workflow validation.**
+The targeted runtime tests, known metadata conflicts and remaining release
+checks are in the
 [Python 3.13 migration notes](../../migrations/python313/README.md).
 
 ## Changes in 26.12
