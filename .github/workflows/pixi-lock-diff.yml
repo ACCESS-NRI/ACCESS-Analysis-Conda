@@ -38,9 +38,36 @@ jobs:
           pixi diff --before /tmp/base.lock --after pixi.lock \
             | pixi diff-to-markdown > /tmp/diff.md
 
+      - name: Save full lock diff
+        id: lock-diff-artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: analysis3-pixi-lock-diff
+          path: /tmp/diff.md
+          if-no-files-found: error
+
+      - name: Prepare lock diff comment
+        env:
+          DIFF_ARTIFACT_URL: ${{ steps.lock-diff-artifact.outputs.artifact-url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          report = Path('/tmp/diff.md').read_text()
+          # Leave room for the comment action's marker and avoid shell/API limits.
+          if len(report.encode('utf-8')) > 50000:
+              report = (
+                  '## Pixi lock diff\n\n'
+                  'The package comparison is too large for a PR comment. '
+                  f'[Download the full report]({os.environ["DIFF_ARTIFACT_URL"]}).\n'
+              )
+          Path('/tmp/diff-comment.md').write_text(report)
+          PY
+
       - name: Comment lock diff on PR
         uses: access-nri/actions/.github/actions/comment@main
         with:
           number: ${{ github.event.pull_request.number }}
           label: pixi-lock-diff
-          message-file: /tmp/diff.md
+          message-file: /tmp/diff-comment.md
