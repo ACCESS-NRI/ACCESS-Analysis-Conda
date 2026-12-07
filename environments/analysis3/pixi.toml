@@ -6,7 +6,6 @@ channels = [
   { channel = "accessnri", exclude-newer = "0d" },
   "nodefaults",
   "rapidsai",
-  "pytorch",
   "nvidia",
   "conda-forge/label/broken",
 ]
@@ -33,17 +32,17 @@ rebuild-env = { cmd = "pixi workspace export conda-environment --platform linux-
 check-broken-packages = { cmd = "python3 check_broken_packages.py", description = "Check that broken-labelled packages in pixi.lock match pixi.toml declarations" }
 
 [dependencies]
-python = "3.12.*"
-dask = "2026.1.*"
-numpy = ">=2.0"
-scipy = "1.17.*"
+python = "3.13.*"
+dask = "2026.11.*"
+numpy = ">=2.5"
+scipy = "1.18.*"
 matplotlib = ">=3.10"
-pandas = "2.3.*"
+pandas = "2.3.*"  # intake-esm-access and pcmdi_metrics require pandas <3.
 scikit-image = "0.26.*"
-scikit-learn = "1.8.*"
-xarray = "==2026.1.0"
+scikit-learn = "1.9.*"
+xarray = "==2026.12.0"
 ipython = "*"
-zarr = ">=3.2.0"
+zarr = ">=3.4.2"
 iris = "3.14.*"
 netcdf4 = "1.7.*"
 libnetcdf = { version = "*", build = "mpi_openmpi*" }
@@ -233,8 +232,8 @@ pytest = "*"
 pytest-cov = "*"
 pytest-subtests = "*"
 python-eccodes = "*"
-pytorch = { version = "*", channel = "pytorch" }
-pytorch-cuda = { version = ">=12.4,<13", channel = "pytorch" }
+pytorch = { version = ">=2.6,<3", channel = "conda-forge", build = "*cuda*" }
+cuda-version = ">=12.4,<13"
 python-graphviz = "*"
 python-magic = "*"
 python-stratify = "*"
@@ -257,7 +256,7 @@ spyder-kernels = "*"
 sqlalchemy = "*"
 statsmodels = "*"
 sympy = "*"
-tensorflow = "*"
+tensorflow = { version = "*", build = "cpu*" }
 timezonefinder = "*"
 tintx = "*"
 tqdm = "*"
@@ -298,7 +297,9 @@ lime = "*"
 mapgenerator = ">=1.0.5"
 natsort = "*"
 openpyxl = "*"
-pys2index = "*"
+# pys2index is omitted for 27.01; see README.md for affected ESMValTool CMORizers.
+# Keep TensorFlow and the full native geospatial stack compatible.
+libabseil = "20260107.*"
 python-cdo = "*"
 seawater = "*"
 flake8 = "*"
@@ -378,3 +379,7 @@ frisky = ">=0.7.0"           # Experimental - https://getfrisky.dev/. If it caus
 SkillMetrics = "*"
 xrexpr = ">=0.4.0, <0.5"
 access-model-mkfigs = "==0.2.0"
+
+[system-requirements]
+cuda = "12.4"
+libc = { family = "glibc", version = "2.28" }

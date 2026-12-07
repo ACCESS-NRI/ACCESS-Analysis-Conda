@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "python": "3.13.18",
+  "conda_records": 1511,
+  "pypi_records": 23,
+  "removed_packages": [
+    "pys2index",
+    "s2geometry"
+  ],
+  "remaining_package_records_unchanged": true,
+  "package_publication_required": false,
+  "gadi_build_cuda_override": "12.9",
+  "cuda_solver_check": "Using Gadi micromamba 2.3.2, the locked FFmpeg/LightGBM CUDA constraints fail with override 12 and solve with 12.9; targeted metadata fixture, not a full install",
+  "repository_tests_passed": 13,
+  "lock_export_checks": "passed: 1510 Conda pins and all 23 PyPI entries match",
+  "local_tests_passed": 34,
+  "local_ml_import_orders": "passed: torch-first and tensorflow-first on CPU; CUDA build retained",
+  "local_validation_method": "Removed both packages' recorded files and Conda metadata temporarily from the activated isolated candidate, ran checks, then restored the original candidate",
+  "local_sandbox_note": "Zarr asynchronous I/O stalled under sandbox restrictions; all 34 tests passed in 2.66 seconds outside the sandbox",
+  "cmorizer_limit_verified": "AERONET and shared NOAA GML surface-flask formatter imports raise ModuleNotFoundError for pys2index",
+  "pip_check": "failed: unchanged Conda/PyPI metadata mismatches recorded in pip-check.log",
+  "previous_gadi_validation": {
+    "scope": "Completed before pys2index and s2geometry were removed; not a fresh validation of the current lock",
+    "build_job": "186168014.gadi-pbs",
+    "gpu_test_job": "186169469.gadi-pbs",
+    "nci_mpi_job": "186170673.gadi-pbs",
+    "scientific_tests_passed": 41,
+    "gpu": "Tesla V100-SXM2-32GB",
+    "pytorch_autograd_and_cupy": "passed",
+    "ml_import_orders": "passed",
+    "nci_mpi_ranks": 2,
+    "nci_parallel_netcdf": "passed",
+    "exit_status": 0,
+    "production_container_build": false
+  },
+  "production_deployed": false,
+  "remaining": [
+    "Run normal staged 27.01 container, launcher, Jupyter and representative workflow checks before production promotion",
+    "Review documented Conda/PyPI metadata differences and NumPy/netCDF4 warning"
+  ]
+}

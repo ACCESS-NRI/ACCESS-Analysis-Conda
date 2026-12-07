@@ -9,6 +9,7 @@ jobs:
   build:
     name: Build environment
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - name: Build environment
         uses: appleboy/ssh-action@v0.1.7
@@ -16,10 +17,13 @@ jobs:
           host: gadi.nci.org.au
           username: ${{secrets.GADI_USER}}
           key: ${{secrets.DEPLOY_KEY}}
-          command_timeout: 120m
+          # Include time waiting in PBS, with room for SSH cleanup before the job limit.
+          command_timeout: 350m
           script: |
             export SCRIPT_DIR=${{secrets.GADI_REPO_PATH}}/scripts
             eval $( grep ADMIN_DIR $SCRIPT_DIR/install_config.sh )
             eval $( grep JOB_LOG_DIR $SCRIPT_DIR/install_config.sh )
             cd $JOB_LOG_DIR
-            qsub -N build_${{ inputs.environment }} -lncpus=1,mem=40GB,walltime=10:00:00,jobfs=50GB,storage=gdata/xp65+scratch/iq82+gdata/tm70 -v SCRIPT_DIR,CONDA_ENVIRONMENT=${{ inputs.environment }} -P iq82 -q copyq -Wblock=true -Wumask=037 "${SCRIPT_DIR}"/build.sh
+            # The Python 3.13 build exceeded 50 GB during JupyterLab asset generation.
+            # Allow space for installation caches, build assets and the SquashFS image.
+            qsub -N build_${{ inputs.environment }} -lncpus=1,mem=40GB,walltime=02:00:00,jobfs=150GB,storage=gdata/xp65+scratch/iq82+gdata/tm70 -v SCRIPT_DIR,CONDA_ENVIRONMENT=${{ inputs.environment }} -P iq82 -q copyq -Wblock=true -Wumask=037 "${SCRIPT_DIR}"/build.sh
