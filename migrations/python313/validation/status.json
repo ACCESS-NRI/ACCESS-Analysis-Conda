@@ -9,6 +9,8 @@
   ],
   "remaining_package_records_unchanged": true,
   "package_publication_required": false,
+  "gadi_build_cuda_override": "12.9",
+  "cuda_solver_check": "Using Gadi micromamba 2.3.2, the locked FFmpeg/LightGBM CUDA constraints fail with override 12 and solve with 12.9; targeted metadata fixture, not a full install",
   "repository_tests_passed": 13,
   "lock_export_checks": "passed: 1510 Conda pins and all 23 PyPI entries match",
   "local_tests_passed": 34,

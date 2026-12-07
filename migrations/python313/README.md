@@ -35,6 +35,9 @@ Conda packages, the exporter's `pip` entry and 23 PyPI packages, omitting
 
 The candidate was solved using Pixi **0.86.0**, targeting Linux x86-64 and
 glibc 2.28. The monthly preparation workflow uses the same Pixi version.
+The CPU-only Gadi build nodes advertise CUDA **12.9** through
+`CONDA_OVERRIDE_CUDA`. An override of `12` advertises CUDA 12.0 and conflicts
+with the locked FFmpeg constraint `__cuda >=12.4` when GPU packages are present.
 Check and regenerate the export with:
 
 ```bash
