@@ -1,0 +1,11 @@
+wrf-python 1.4.2 requires basemap, which is not installed.
+xmip 0.7.2 requires xarrayutils, which is not installed.
+regional-mom6 1.0.1 requires copernicusmarine, which is not installed.
+access-med-tools 0.1.23 requires argparse, which is not installed.
+dask-xgboost 0.1.11 has requirement xgboost<=0.90, but you have xgboost 3.4.2.
+xmip 0.7.2 has requirement xgcm<0.7.0, but you have xgcm 0.9.0.
+pygam 0.12.0 has requirement scipy<1.17,>=1.11.1, but you have scipy 1.18.1.
+cupy 13.4.1 has requirement numpy<2.3,>=1.22, but you have numpy 2.5.5.
+regional-mom6 1.0.1 has requirement numpy<2.0.0,>=1.17.0, but you have numpy 2.5.5.
+dodgy 0.2.1 is not supported on this platform
+pylint-flask 0.6 is not supported on this platform

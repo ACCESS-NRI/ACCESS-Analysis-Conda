@@ -73,7 +73,7 @@ jobs:
         if: steps.version.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
         uses: prefix-dev/setup-pixi@5185adfbffb4bd703da3010310260805d89ebb11 # v0.9.6
         with:
-          pixi-version: v0.82.1
+          pixi-version: v0.86.0
           run-install: false
 
       - name: Refresh certificates and export conda environment

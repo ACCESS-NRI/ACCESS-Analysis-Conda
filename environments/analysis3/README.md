@@ -1,5 +1,47 @@
 # analysis3 environment
 
+## Changes proposed for 27.01
+
+The next environment uses **Python 3.13.18** and updates the scientific
+Python stack. On deployment, `analysis3` will point to **26.12** and
+`analysis3-unstable` will point to **27.01**.
+
+| Package | 26.12 | 27.01 candidate |
+| --- | --- | --- |
+| Python | 3.12.13 | 3.13.18 |
+| NumPy | 2.4.6 | 2.5.5 |
+| SciPy | 1.17.1 | 1.18.1 |
+| pandas | 2.3.3 | 2.3.3 |
+| Matplotlib | 3.10.9 | 3.11.2 |
+| scikit-image | 0.26.0 | 0.26.0 |
+| scikit-learn | 1.8.0 | 1.9.1 |
+| Dask / distributed | 2026.1.2 | 2026.11.0 |
+| xarray | 2026.1.0 | 2026.12.0 |
+| IPython | 9.15.0 | 9.19.1 |
+| NetworkX | 3.6.1 | 3.7 |
+| Zarr | 3.2.1 | 3.4.2 |
+| PyTorch | 2.5.1 / CUDA 12.4 | 2.12.0 / CUDA 12.9 |
+| TensorFlow (CPU) | 2.19.1 | 2.21.0 |
+
+pandas remains below 3 because the ACCESS intake stack and `pcmdi_metrics`
+require it. PyTorch now comes from conda-forge with a required CUDA build;
+the `pytorch` channel and `pytorch-cuda` metapackage are removed. V100 GPU
+checks passed for the selected build. OpenMPI **5.0.8** and UCX **1.18.1**
+continue to match the existing NCI library replacements.
+
+Other changes to review include **OpenBLAS replacing MKL**, **OpenCV 5.0
+using a headless build**, **xclim 1.0.1**, **GDAL 3.12.2**, **Rasterio 1.5.0**,
+and **PyArrow 24**. OpenCV GUI functions require a different build.
+The GCC compiler package moves from 15.2 to 14.4 and Eigen from 5.0.1 to
+3.4.0 as part of the compatible dependency solution.
+
+**This is a draft release.** It requires publication of the rebuilt
+`pys2index` package pinned in the lock; its ACCESS-NRI URL is a pending
+publication target. A fresh install cannot succeed until that package is
+available. The recipe, targeted runtime tests, known metadata conflicts and
+remaining release checks are in the
+[Python 3.13 migration notes](../../migrations/python313/README.md).
+
 ## Changes in 26.12
 
 The build repairs Python command launchers that still point into a temporary

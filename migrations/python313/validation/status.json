@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "python": "3.13.18",
+  "conda_records": 1513,
+  "pypi_records": 23,
+  "local_tests_passed": 41,
+  "local_ml_import_orders": "passed",
+  "lock_export_checks": "passed",
+  "pip_check": "failed: Conda/PyPI metadata mismatches recorded in pip-check.log",
+  "gadi_build_job": "186168014.gadi-pbs",
+  "gadi_test_job": "186169469.gadi-pbs",
+  "gadi_validation": "passed: scientific, V100 GPU and actual NCI MPI/UCX runtime checks",
+  "production_deployed": false,
+  "gadi_build": "isolated full installation and packaging completed; not the production container build",
+  "gadi_gpu_test_exit": 0,
+  "gadi_gpu": "Tesla V100-SXM2-32GB, driver 580.196.07",
+  "gadi_gpu_pytorch_autograd": "passed",
+  "gadi_gpu_cupy": "passed",
+  "gadi_scientific_tests_passed": 41,
+  "gadi_nci_mpi_job": "186170673.gadi-pbs",
+  "gadi_nci_mpi_exit": 0,
+  "gadi_nci_mpi_library": "OpenMPI for Gadi at NCI Australia 5.0.8",
+  "gadi_nci_scientific_tests_passed": 41,
+  "gadi_nci_mpi_ranks": 2,
+  "gadi_nci_parallel_netcdf": "passed",
+  "remaining": [
+    "Publish rebuilt pys2index to the accessnri URL now recorded in the draft lock and verify its checksum; URL returned HTTP 404 on 2026-12-07",
+    "Run normal staged container, launcher, Jupyter and representative workflow checks before production promotion",
+    "Review documented Conda/PyPI metadata differences and NumPy/netCDF4 warning"
+  ]
+}
