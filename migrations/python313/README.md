@@ -38,6 +38,9 @@ glibc 2.28. The monthly preparation workflow uses the same Pixi version.
 The CPU-only Gadi build nodes advertise CUDA **12.9** through
 `CONDA_OVERRIDE_CUDA`. An override of `12` advertises CUDA 12.0 and conflicts
 with the locked FFmpeg constraint `__cuda >=12.4` when GPU packages are present.
+The normal PBS build requests **150 GB of jobfs**: the first CUDA-corrected
+build completed Conda and pip installation but exceeded its old 50 GB limit
+during JupyterLab asset generation, using 56.94 GB at termination.
 Check and regenerate the export with:
 
 ```bash

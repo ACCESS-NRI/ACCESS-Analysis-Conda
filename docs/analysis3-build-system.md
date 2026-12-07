@@ -390,13 +390,17 @@ project     iq82
 ncpus       1
 memory      40 GB
 walltime    10 hours
-jobfs       50 GB
+jobfs       150 GB
 storage     gdata/xp65 + scratch/iq82 + gdata/tm70
 umask       037
 ```
 
 `qsub -Wblock=true` makes the SSH command wait for PBS completion, so the
 GitHub job result tracks the build script's exit status.
+
+The Python 3.13 environment exceeded the former 50 GB jobfs limit during
+JupyterLab asset generation (56.94 GB at termination). The 150 GB allocation
+allows room for installation caches, build assets and the SquashFS image.
 
 **Disabled:** the PR test job is commented out in
 [`pull_request.yml` lines 61-70](../.github/workflows/pull_request.yml#L61-L70).
