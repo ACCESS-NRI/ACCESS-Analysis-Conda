@@ -369,20 +369,22 @@ The PR workflow proceeds as follows
 ([`pull_request.yml`](../.github/workflows/pull_request.yml)):
 
 1. Generate the changed-environment matrix.
-2. If the matrix is nonempty, run a setup job inside a privileged Singularity
+2. If the matrix is nonempty, cancel verified PBS jobs from failed attempts
+   of the same PR, using the CI account that submitted them.
+3. Run a setup job inside a privileged Singularity
    GitHub Actions container.
-3. Detect whether `container/container.def` changed.
-4. If so, build `container/base.sif` on the GitHub runner.
-5. Synchronize the checked-out repository, including a newly built `base.sif`,
+4. Detect whether `container/container.def` changed.
+5. If so, build `container/base.sif` on the GitHub runner.
+6. Synchronize the checked-out repository, including a newly built `base.sif`,
    to `GADI_REPO_PATH` using rsync over SSH.
-6. Connect to Gadi and ensure the admin, log, and staging directories exist
+7. Connect to Gadi and ensure the admin, log, and staging directories exist
    with restricted ACLs.
-7. For each changed environment, invoke the reusable build workflow. The
+8. For each changed environment, invoke the reusable build workflow. The
    matrix is deliberately serialized with `max-parallel: 1`.
 
 The reusable build workflow connects to Gadi and submits
 [`scripts/build.sh`](../scripts/build.sh) through PBS
-([`build.yml` lines 20-25](../.github/workflows/build.yml#L20-L25)):
+([`build.yml`](../.github/workflows/build.yml)):
 
 ```text
 queue       copyq
@@ -403,14 +405,18 @@ The SSH step allows 350 minutes for queueing and execution, within a
 the build was still queued. PBS reserves two hours of execution time, matching
 the maximum build duration previously allowed by CI; the extra SSH time allows
 for queueing. A GitHub SSH timeout can leave the PBS job queued or running, so
-check and cancel that job as its owner before retrying to avoid duplicate builds.
+the PR workflow checks failed attempts of the same PR before retrying.
+It reads their submitted PBS job IDs from GitHub logs, verifies the PBS owner,
+environment and script directory, and cancels matching active jobs as the CI
+user. Cleanup must finish before syncing the shared Gadi checkout. PR builds
+are serialized to protect that shared checkout and staging directory.
 
 The Python 3.13 environment exceeded the former 50 GB jobfs limit during
 JupyterLab asset generation (56.94 GB at termination). The 150 GB allocation
 allows room for installation caches, build assets and the SquashFS image.
 
 **Disabled:** the PR test job is commented out in
-[`pull_request.yml` lines 61-70](../.github/workflows/pull_request.yml#L61-L70).
+[`pull_request.yml`](../.github/workflows/pull_request.yml).
 Consequently a normal PR can succeed after staging a build without executing
 `scripts/test.sh`.
 

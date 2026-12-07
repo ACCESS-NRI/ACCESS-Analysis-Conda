@@ -43,8 +43,9 @@ build completed Conda and pip installation but exceeded its old 50 GB limit
 during JupyterLab asset generation, using 56.94 GB at termination.
 The next attempt spent the entire 120-minute SSH window queued in PBS and
 never started. CI now allows 350 minutes for queueing and execution, and the
-PBS execution request is two hours. Cancel any PBS job left behind by an SSH
-timeout before retrying.
+PBS execution request is two hours. Before a retry, CI cancels PBS jobs left by
+failed attempts of the same PR, after checking their owner, environment and
+script directory. Cleanup finishes before the shared Gadi checkout is synced.
 Check and regenerate the export with:
 
 ```bash
