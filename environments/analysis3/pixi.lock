@@ -1149,7 +1149,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/papermill-2.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.5.0-pyhc455866_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.3-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/parsl-2026.11.30-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/parso-0.8.7-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
@@ -2695,7 +2695,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/papermill-2.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.5.0-pyhc455866_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.3-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/parsl-2026.11.30-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/parso-0.8.7-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
@@ -22445,9 +22445,9 @@ packages:
   run_exports: {}
   size: 268635
   timestamp: 1795679240634
-- conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.3-pyh5ded981_0.conda
-  sha256: 93327a149c209e5205e3146d66cf2b16fad2935754b27baf8b9f21a26035262e
-  md5: 1eb7ef09115b1511e4d5eb8060919352
+- conda: https://conda.anaconda.org/conda-forge/noarch/parcels-4.0.4-pyh5ded981_0.conda
+  sha256: 8db2c0ed690fbbeb4c227243af12c3a4b3d1893fbe8754b77de6d2c519759a74
+  md5: c816677332271264a0899419c0c6ef4d
   depends:
   - python >=3.11
   - cf_xarray >=0.10.0
@@ -22472,8 +22472,8 @@ packages:
   purls:
   - pkg:pypi/parcels?source=hash-mapping
   run_exports: {}
-  size: 146410
-  timestamp: 1794555282864
+  size: 152765
+  timestamp: 1796374437551
 - conda: https://conda.anaconda.org/conda-forge/noarch/parsl-2026.11.30-pyh5ded981_0.conda
   sha256: f29afb34289644c5f35ac7e1a2db449d7d05fe1ca0c3accbe10220708a6fe702
   md5: c37f3cc6a8c4ad3b6d05ce0f7645e19d

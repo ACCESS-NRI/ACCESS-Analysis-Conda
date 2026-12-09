@@ -1135,7 +1135,7 @@ dependencies:
 - panel-material-ui ==0.17.0 pyhd8ed1ab_0
 - papermill ==2.7.0 pyhd8ed1ab_0
 - param ==2.5.0 pyhc455866_0
-- parcels ==4.0.3 pyh5ded981_0
+- parcels ==4.0.4 pyh5ded981_0
 - parsl ==2026.11.30 pyh5ded981_0
 - parso ==0.8.7 pyhcf101f3_0
 - partd ==1.4.2 pyhd8ed1ab_0

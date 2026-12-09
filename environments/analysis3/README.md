@@ -6,6 +6,9 @@ The next environment uses **Python 3.13.18** and updates the scientific
 Python stack. On deployment, `analysis3` will point to **26.12** and
 `analysis3-unstable` will point to **27.01**.
 
+Parcels is updated to **4.0.4**. The build checks its Parquet output and
+Zarr 3 and NetCDF round trips in the staged Python 3.13 image.
+
 | Package | 26.12 | 27.01 candidate |
 | --- | --- | --- |
 | Python | 3.12.13 | 3.13.18 |
