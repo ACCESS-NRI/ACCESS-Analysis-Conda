@@ -31,7 +31,7 @@ popd
 ### A staged tar can predate a manual retirement. Exclude dated analysis3
 ### entries other than the version being deployed, so rsync cannot recreate
 ### retired versions. Leave other environments and shared files untouched.
-if [[ "${CONDA_ENVIRONMENT}" == analysis3 ]]; then
+if [[ "${ENVIRONMENT}" == analysis3 ]]; then
     for entry in "${CONDA_TEMP_PATH}/${APPS_SUBDIR}/${CONDA_INSTALL_BASENAME}/envs/"analysis3-[0-9][0-9].[0-9][0-9] \
                  "${CONDA_TEMP_PATH}/${MODULE_SUBDIR}/${MODULE_NAME}/"analysis3-[0-9][0-9].[0-9][0-9] \
                  "${CONDA_TEMP_PATH}/${MODULE_SUBDIR}/${MODULE_NAME}/".analysis3-[0-9][0-9].[0-9][0-9] \
@@ -45,13 +45,25 @@ if [[ "${CONDA_ENVIRONMENT}" == analysis3 ]]; then
 fi
 
 
+### Versioned maintenance builds must not restore alias snapshots from staging.
+declare -a release_alias_excludes=()
+if [[ "${PRESERVE_RELEASE_ALIASES:-false}" == true ]]; then
+    release_alias_excludes=(
+        "--exclude=/${MODULE_SUBDIR}/${MODULE_NAME}/.modulerc"
+        "--exclude=/${APPS_SUBDIR}/${CONDA_INSTALL_BASENAME}/envs/${ENVIRONMENT}"
+        "--exclude=/${APPS_SUBDIR}/${CONDA_INSTALL_BASENAME}/envs/${ENVIRONMENT}-unstable"
+        "--exclude=/${SCRIPT_SUBDIR}/${ENVIRONMENT}.d"
+        "--exclude=/${SCRIPT_SUBDIR}/${ENVIRONMENT}-unstable.d"
+    )
+fi
+
 ### rsync --archive attempts to set permissions on 
 ### "${CONDA_BASE}" itself, which results in errors.
 ### Leave shared parent metadata and directory timestamps unchanged until
 ### the CI-owned deployment tree can be separated from legacy-owned paths.
 set +e
 echo "Sync across any changes in the base conda environment"
-rsync --archive --verbose --partial --progress --one-file-system --itemize-changes --hard-links --acls --relative --no-implied-dirs --omit-dir-times --exclude="/${MODULE_SUBDIR}/${MODULE_NAME}/.modulerc.save" -- "${CONDA_TEMP_PATH}"/./"${APPS_SUBDIR}"/"${CONDA_INSTALL_BASENAME}" "${CONDA_TEMP_PATH}"/./"${MODULE_SUBDIR}" "${CONDA_TEMP_PATH}"/./"${SCRIPT_SUBDIR}" "${CONDA_BASE}"
+rsync --archive --verbose --partial --progress --one-file-system --itemize-changes --hard-links --acls --relative --no-implied-dirs --omit-dir-times --exclude="/${MODULE_SUBDIR}/${MODULE_NAME}/.modulerc.save" "${release_alias_excludes[@]}" -- "${CONDA_TEMP_PATH}"/./"${APPS_SUBDIR}"/"${CONDA_INSTALL_BASENAME}" "${CONDA_TEMP_PATH}"/./"${MODULE_SUBDIR}" "${CONDA_TEMP_PATH}"/./"${SCRIPT_SUBDIR}" "${CONDA_BASE}"
 base_rsync_status=$?
 
 
